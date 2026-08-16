@@ -1,0 +1,11 @@
+x1 = 0        % index
+x2 = 0        % sum accumulator
+x4 = 5        % fixed count N = 5
+.loop
+x15 = x1 - x4 % check if index == N
+BEQ .exit
+x2 = x2 + x1  % add current index to sum (or load constant data)
+x1 = x1 + 1   % increment index
+BAL .loop
+.exit
+[0] = x2      % store final sum at address 0
