@@ -1,0 +1,8 @@
+x1 = 36        % Input array starting address
+x2 = 4         % Weights address
+x3 = 256       % Output array address
+
+v1 = [x1]      % Load 8 elements of input into vector register v1
+x4 = [x2]      % Load weight into x4
+v2 = v1 * x4   % Vector multiply input vector by weight
+[x3] = v2      % Write 8 output results to output memory

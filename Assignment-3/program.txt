@@ -1,0 +1,8 @@
+x1 = 4         % Offset for Array A (stored at address 0x4)
+x2 = 36        % Offset for Array B (stored at address 0x24 = 36)
+x3 = 68        % Offset for Result Array C (stored at address 0x44 = 68)
+
+v1 = [x1]      % Load 8 elements of Array A into v1
+v2 = [x2]      % Load 8 elements of Array B into v2
+v3 = v1 + v2   % Vector Addition: v3 = v1 + v2
+[x3] = v3      % Store result back to memory
