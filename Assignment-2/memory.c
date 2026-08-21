@@ -48,11 +48,7 @@ void finalize(void)
 
         for(int i = 0; i < 4096; i += 4) 
         {
-            fprintf(fdata, "%02X %02X %02X %02X\n",
-                    (unsigned char)Data[i],
-                    (unsigned char)Data[i+1],
-                    (unsigned char)Data[i+2],
-                    (unsigned char)Data[i+3]);
+            fprintf(fdata, "%02X %02X %02X %02X\n",(unsigned char)Data[i],(unsigned char)Data[i+1],(unsigned char)Data[i+2],(unsigned char)Data[i+3]);
         }
         fclose(fdata);
     }

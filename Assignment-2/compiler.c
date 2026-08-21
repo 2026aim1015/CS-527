@@ -34,21 +34,36 @@ static int parse_reg(const char *s)
 
 static int get_branch_opcode(const char *cond) 
 {
-    if (strcasecmp(cond, "EQ") == 0) return 0x10;
-    if (strcasecmp(cond, "NE") == 0) return 0x11;
-    if (strcasecmp(cond, "CS") == 0 || strcasecmp(cond, "HS") == 0) return 0x12;
-    if (strcasecmp(cond, "CC") == 0 || strcasecmp(cond, "LO") == 0) return 0x13;
-    if (strcasecmp(cond, "MI") == 0) return 0x14;
-    if (strcasecmp(cond, "PL") == 0) return 0x15;
-    if (strcasecmp(cond, "VS") == 0) return 0x16;
-    if (strcasecmp(cond, "VC") == 0) return 0x17;
-    if (strcasecmp(cond, "HI") == 0) return 0x18;
-    if (strcasecmp(cond, "LS") == 0) return 0x19;
-    if (strcasecmp(cond, "GE") == 0) return 0x1A;
-    if (strcasecmp(cond, "LT") == 0) return 0x1B;
-    if (strcasecmp(cond, "GT") == 0) return 0x1C;
-    if (strcasecmp(cond, "LE") == 0) return 0x1D;
-    if (strcasecmp(cond, "AL") == 0) return 0x1E;
+    if (strcasecmp(cond, "EQ") == 0) 
+        return 0x10;
+    if (strcasecmp(cond, "NE") == 0) 
+        return 0x11;
+    if (strcasecmp(cond, "CS") == 0 || strcasecmp(cond, "HS") == 0) 
+        return 0x12;
+    if (strcasecmp(cond, "CC") == 0 || strcasecmp(cond, "LO") == 0) 
+        return 0x13;
+    if (strcasecmp(cond, "MI") == 0) 
+        return 0x14;
+    if (strcasecmp(cond, "PL") == 0) 
+        return 0x15;
+    if (strcasecmp(cond, "VS") == 0) 
+        return 0x16;
+    if (strcasecmp(cond, "VC") == 0) 
+        return 0x17;
+    if (strcasecmp(cond, "HI") == 0) 
+        return 0x18;
+    if (strcasecmp(cond, "LS") == 0) 
+        return 0x19;
+    if (strcasecmp(cond, "GE") == 0) 
+        return 0x1A;
+    if (strcasecmp(cond, "LT") == 0) 
+        return 0x1B;
+    if (strcasecmp(cond, "GT") == 0) 
+        return 0x1C;
+    if (strcasecmp(cond, "LE") == 0)    
+        return 0x1D;
+    if (strcasecmp(cond, "AL") == 0) 
+        return 0x1E;
     return 0x1E; 
 }
 
@@ -69,13 +84,17 @@ void compile(const char *input_filename)
         char *pct = strchr(line, '%');
         if (pct) *pct = '\0';
         trim(line);
-        if (strlen(line) == 0) continue;
-        if (line[0] == '.') {
+        if (strlen(line) == 0) 
+        continue;
+        if (line[0] == '.') 
+        {
             strncpy(labels[la_count].name, line, 63);
             labels[la_count].name[63] = '\0';
             labels[la_count].instruction_index = instr_index;
             la_count++;
-        } else {
+        } 
+        else 
+        {
             instr_index++;
         }
     }
@@ -96,11 +115,12 @@ void compile(const char *input_filename)
         char *pct = strchr(line, '%');
         if (pct) *pct = '\0';
         trim(line);
-        if (strlen(line) == 0 || line[0] == '.') continue;
+        if (strlen(line) == 0 || line[0] == '.') 
+        continue;
 
         unsigned char opcode = 0, dest = 0, src1 = 0, src2 = 0;
 
-        if (strncasecmp(line, "Read", 4) == 0) 
+        if(strncasecmp(line, "Read", 4) == 0) 
         {
             char reg_str[32];
             int addr;
@@ -111,7 +131,7 @@ void compile(const char *input_filename)
             src2 = addr & 0xFF;
         }
     
-        else if (strncasecmp(line, "Write", 5) == 0) 
+        else if(strncasecmp(line, "Write", 5) == 0) 
         {
             char reg_str[32];
             int addr;
@@ -122,7 +142,7 @@ void compile(const char *input_filename)
             src2 = addr & 0xFF;
         }
         
-        else if (line[0] == 'B' || line[0] == 'b') 
+        else if(line[0] == 'B' || line[0] == 'b') 
         {
             char cond[10] = {0}, lbl[64] = {0};
             sscanf(line, "%s %s", cond, lbl);
@@ -132,8 +152,10 @@ void compile(const char *input_filename)
             src1 = 0;
 
             int target_idx = -1;
-            for (int i = 0; i < la_count; i++) {
-                if (strcmp(labels[i].name, lbl) == 0) {
+            for (int i = 0; i < la_count; i++) 
+            {
+                if (strcmp(labels[i].name, lbl) == 0) 
+                {
                     target_idx = labels[i].instruction_index;
                     break;
                 }
@@ -157,7 +179,8 @@ void compile(const char *input_filename)
                 trim(right);
 
                 
-                if (left[0] == '[') {
+                if (left[0] == '[') 
+                {
                     left[strlen(left) - 1] = '\0';
                     dest = parse_reg(left + 1);
                     src1 = 0;
@@ -165,21 +188,26 @@ void compile(const char *input_filename)
                     opcode = 0x06;
                 }
                 
-                else if (right[0] == '[') {
+                else if (right[0] == '[') 
+                {
                     dest = parse_reg(left);
                     right[strlen(right) - 1] = '\0';
                     src1 = 0;
-                    if (right[1] == 'x' || right[1] == 'X') {
+                    if (right[1] == 'x' || right[1] == 'X') 
+                    {
                         src2 = parse_reg(right + 1);
                         opcode = 0x05;
-                    } else {
+                    } 
+                    else 
+                    {
                         src2 = atoi(right + 1) & 0xFF;
                         opcode = 0x0C;
                     }
                 }
                 
                 else if (strchr(right, '+') == NULL && strchr(right, '-') == NULL &&
-                         strchr(right, '*') == NULL && strchr(right, '/') == NULL) {
+                         strchr(right, '*') == NULL && strchr(right, '/') == NULL) 
+                {
                     dest = parse_reg(left);
                     src1 = 0;
                     src2 = atoi(right) & 0xFF;
@@ -189,17 +217,27 @@ void compile(const char *input_filename)
                 else {
                     dest = parse_reg(left);
                     char op1[32] = {0}, op2[32] = {0}, op_char = 0;
-                    if (sscanf(right, "%s %c %s", op1, &op_char, op2) == 3) {
+                    if (sscanf(right, "%s %c %s", op1, &op_char, op2) == 3) 
+                    {
                         src1 = parse_reg(op1);
                         int is_const = (op2[0] != 'x' && op2[0] != 'X');
                         int val2 = is_const ? atoi(op2) : parse_reg(op2);
                         src2 = val2 & 0xFF;
 
-                        switch (op_char) {
-                            case '+': opcode = is_const ? 0x09 : 0x01; break;
-                            case '-': opcode = is_const ? 0x0A : 0x02; break;
-                            case '*': opcode = is_const ? 0x0B : 0x03; break;
-                            case '/': opcode = is_const ? 0x0C : 0x04; break;
+                        switch (op_char) 
+                        {
+                            case '+': 
+                                opcode = is_const ? 0x09 : 0x01; 
+                                break;
+                            case '-': 
+                                opcode = is_const ? 0x0A : 0x02; 
+                                break;
+                            case '*': 
+                                opcode = is_const ? 0x0B : 0x03; 
+                                break;
+                            case '/': 
+                                opcode = is_const ? 0x0C : 0x04;
+                                break;
                         }
                     }
                 }

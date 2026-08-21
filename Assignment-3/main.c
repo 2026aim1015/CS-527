@@ -4,7 +4,8 @@
 #include "memory.h"
 #include "processor.h"
 
-int main(int argc, char** argv) {
+int main(int argc, char** argv) 
+    {
     if (argc < 3) {
         printf("Usage: %s <program.txt> <data.byte>\n", argv[0]);
         return 1;
@@ -14,7 +15,8 @@ int main(int argc, char** argv) {
     initialise("program.byte", argv[2]);
     reset();
 
-    while (!end_of_simulation) {
+    while(!end_of_simulation) 
+    {
         fetch();
         decode();
         execute();

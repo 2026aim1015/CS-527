@@ -4,7 +4,8 @@
 #include "memory.h"
 #include "processor.h"
 
-int main(int argc, char** argv) {
+int main(int argc, char** argv) 
+{
     if (argc < 2) 
     {
         printf("Usage: %s <program.txt>\n", argv[0]);
@@ -14,7 +15,8 @@ int main(int argc, char** argv) {
     initialise();
     reset();
 
-    while (!end_of_simulation) {
+    while (!end_of_simulation) 
+    {
         fetch();
         decode();
         execute();
